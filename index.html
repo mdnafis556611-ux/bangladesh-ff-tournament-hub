@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10182b"><title>বাংলাদেশ FF Tournament Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f5f7fb;font-family:Arial,sans-serif;line-height:1.55}
+header{text-align:center;padding:25px 15px;background:linear-gradient(135deg,#20395f,#10182b);color:#ffca55}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:#111c30;padding:12px;position:sticky;top:0}
+button{background:#ffca55;color:#172033;border:0;padding:11px 16px;border-radius:9px;font-weight:bold;cursor:pointer}
+main{max-width:950px;margin:auto;padding:18px}.hero,.card,.form{background:#19263d;border:1px solid #334767;border-radius:14px;padding:18px;margin:14px 0}
+h2,h3{color:#ffca55}.muted{color:#bdc9da}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+input,select{display:block;width:100%;padding:12px;margin:6px 0 12px;background:#0e1729;color:white;border:1px solid #526581;border-radius:8px}
+label{font-weight:bold}section{margin-top:22px}.hidden{display:none}footer{text-align:center;padding:20px;color:#aab7ca}
+.notice{background:#263653;padding:12px;border-left:4px solid #ffca55;border-radius:8px}
+</style></head><body>
+<header><div>🇧🇩 BANGLADESH GAMING COMMUNITY</div><h1>🔥 বাংলাদেশ FF Tournament Hub</h1><p>খেলবে বাংলাদেশ • এগিয়ে যাবে কমিউনিটি</p></header>
+<nav><button onclick="page('home')">হোম</button><button onclick="page('events')">টুর্নামেন্ট</button><button onclick="page('join')">রেজিস্ট্রেশন</button><button onclick="page('rules')">নিয়মাবলি</button></nav>
+<main>
+<div id="home"><div class="hero"><h2>তোমার স্কোয়াড প্রস্তুত তো?</h2><p>বাংলাদেশি গেমারদের জন্য বন্ধুত্বপূর্ণ টুর্নামেন্ট কমিউনিটি।</p><button onclick="page('events')">টুর্নামেন্ট দেখো</button></div>
+<div class="notice">এটি একটি ডেমো ওয়েবসাইট। ফর্মের তথ্য শুধু এই ব্রাউজারে সংরক্ষিত হবে, অনলাইনে সবার কাছে যাবে না।</div></div>
+<div id="events" class="hidden"><h2>🏆 টুর্নামেন্ট</h2><div class="cards">
+<div class="card"><h3>সলো সারভাইভাল কাপ</h3><p>ধরন: Solo</p><p>তারিখ: পরে ঘোষণা হবে</p><button onclick="page('join')">রেজিস্ট্রেশন</button></div>
+<div class="card"><h3>ডুয়ো চ্যালেঞ্জ</h3><p>ধরন: Duo</p><p>তারিখ: পরে ঘোষণা হবে</p><button onclick="page('join')">রেজিস্ট্রেশন</button></div>
+<div class="card"><h3>বাংলাদেশ স্কোয়াড কাপ</h3><p>ধরন: Squad</p><p>তারিখ: পরে ঘোষণা হবে</p><button onclick="page('join')">রেজিস্ট্রেশন</button></div></div></div>
+<div id="join" class="hidden"><h2>📝 প্লেয়ার রেজিস্ট্রেশন</h2><form class="form" id="f"><label>প্লেয়ারের নাম</label><input name="name" required maxlength="40"><label>গেম UID</label><input name="uid" required maxlength="24"><label>টুর্নামেন্ট</label><select name="event"><option>সলো সারভাইভাল কাপ</option><option>ডুয়ো চ্যালেঞ্জ</option><option>বাংলাদেশ স্কোয়াড কাপ</option></select><label>স্কোয়াডের নাম (ঐচ্ছিক)</label><input name="squad" maxlength="40"><button>ডেমো রেজিস্ট্রেশন জমা দাও</button><p id="msg" class="notice hidden"></p></form></div>
+<div id="rules" class="hidden"><h2>📋 নিয়মাবলি</h2><div class="card"><p>১. সকল খেলোয়াড় সম্মানজনক আচরণ করবে।</p><p>২. কোনো ধরনের প্রতারণা বা নিষিদ্ধ সফটওয়্যার ব্যবহার করা যাবে না।</p><p>৩. ম্যাচের সময় ও রুমের তথ্য আয়োজকরা আলাদাভাবে জানাবেন।</p><p>৪. এই ডেমোতে কোনো বাজি বা অর্থ লেনদেন নেই।</p></div></div>
+</main><footer>© ২০২৭ বাংলাদেশ FF Tournament Hub • এটি কোনো অফিসিয়াল Free Fire অ্যাপ নয়।</footer>
+<script>
+function page(id){['home','events','join','rules'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();let a=JSON.parse(localStorage.getItem('bdff_demo')||'[]');let d=Object.fromEntries(new FormData(e.target));a.push(d);localStorage.setItem('bdff_demo',JSON.stringify(a));document.getElementById('msg').textContent='ডেমো রেজিস্ট্রেশন এই ডিভাইসে সংরক্ষিত হয়েছে; অনলাইনে পাঠানো হয়নি।';document.getElementById('msg').classList.remove('hidden');e.target.reset()});
+</script></body></html>
